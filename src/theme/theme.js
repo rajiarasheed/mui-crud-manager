@@ -6,13 +6,13 @@ const theme=createTheme({
     },
     palette:{
         primary:{
-            main:'#ffffff'
-        },
-        secondary:{
             main:'#4d5cfc'
         },
+        secondary:{
+            main:'#19238de3'
+        },
         other:{
-            main:'#0cd5f9'
+            main:'#ed0909'
         }
     }
 })

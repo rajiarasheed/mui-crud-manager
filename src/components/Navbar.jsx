@@ -22,17 +22,17 @@ import {
   Typography,
 } from "@mui/material";
 import React, { useState } from "react";
-
-export const Navbar = () => {
+export const Navbar = ({ searchText, setSearchText }) => {
   const StyledToolbar = styled(Toolbar)({
     display: "flex",
     justifyContent: "space-between",
   });
   const Search = styled("div")(({ theme }) => ({
-    backgroundColor: "white",
+    backgroundColor: "#72a0fc46",
+    color: "white",
     padding: "4px 10px",
     borderRadius: "10px",
-    border: "1px solid #bebdbd",
+    border: "1px solid #73b3fc27",
     // borderRadius:theme.shape.borderRadius,
     width: "50%",
     display: "flex",
@@ -80,28 +80,28 @@ export const Navbar = () => {
         <Icons>
           <Search>
             <SearchOutlined />
-            <InputBase placeholder="search..." />
+            <InputBase placeholder="search..." value={searchText} onChange={(e)=>setSearchText(e.target.value)} />
           </Search>
 
-          <Badge badgeContent={4} color="secondary">
+          <Badge badgeContent={4} color="error">
             <PersonOutline color="action" />
           </Badge>
-          <Badge badgeContent={4} color="secondary">
+          <Badge badgeContent={4} color="error">
             <MenuIcon color="action" />
           </Badge>
         </Icons>
         <UserBox onClick={(e) => setOpen(true)}>
           <SearchOutlined></SearchOutlined>
 
-          <Badge badgeContent={4} color="secondary">
+          <Badge badgeContent={4} color="error">
             <PersonOutline color="action" />
           </Badge>
-          <Badge badgeContent={4} color="secondary">
+          <Badge badgeContent={4} color="error">
             <MenuIcon color="action" />
           </Badge>
         </UserBox>
       </StyledToolbar>
-      <Menu
+      {/* <Menu
         id="demo-positioned-menu"
         aria-labelledby="demo-positioned-button"
         open={open}
@@ -118,7 +118,7 @@ export const Navbar = () => {
         <MenuItem>Profile</MenuItem>
         <MenuItem>My account</MenuItem>
         <MenuItem>Logout</MenuItem>
-      </Menu>
+      </Menu> */}
     </AppBar>
   );
 };
